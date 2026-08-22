@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Darshan Balar — Go Backend Engineer</title>
-<meta name="description" content="Freelance backend engineer. I build and fix high-throughput Go services — performance, search infrastructure, and data pipelines at 25M+ events/day scale.">
-<meta property="og:title" content="Darshan Balar — Go Backend Engineer">
-<meta property="og:description" content="I make slow backends fast. Go, PostgreSQL, Redis, OpenSearch, Kafka, AWS.">
+<title>Darshan Balar — Backend Engineer</title>
+<meta name="description" content="Bharath Darshan Balar — backend engineer building high-throughput distributed systems in Go. Search infrastructure, streaming pipelines, and cloud-native services.">
+<meta property="og:title" content="Darshan Balar — Backend Engineer">
+<meta property="og:description" content="Backend engineer. Go, PostgreSQL, Redis, OpenSearch, Kafka, AWS.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,15 +53,7 @@ section:first-of-type{border-top:none}
 
 /* ---------- hero ---------- */
 header{padding:76px 0 48px}
-.avail{
-  display:inline-flex; align-items:center; gap:8px; font-family:var(--mono);
-  font-size:12px; color:var(--accent); background:var(--accent-soft);
-  border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);
-  padding:5px 11px; border-radius:99px; margin-bottom:26px;
-}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
 h1{font-size:clamp(30px,6vw,42px); font-weight:700; margin-bottom:18px}
-h1 em{font-style:normal; color:var(--accent)}
 .lede{font-size:18px; color:var(--ink-2); max-width:58ch; margin:0 0 12px}
 .stack{font-family:var(--mono); font-size:13px; color:var(--ink-3); margin:18px 0 30px}
 
@@ -100,17 +92,6 @@ h2{font-size:24px; font-weight:650; margin-bottom:8px}
 .tags{margin-top:16px; padding-top:14px; border-top:1px solid var(--line);
   font-family:var(--mono); font-size:12px; color:var(--ink-3)}
 
-/* ---------- packages ---------- */
-.pkg{border:1px solid var(--line); background:var(--surface);
-  border-radius:var(--radius); padding:22px 24px; margin-bottom:14px}
-.pkg.featured{border-color:var(--accent)}
-.pkg-top{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap}
-.pkg h3{font-size:17px; font-weight:650}
-.price{font-family:var(--mono); font-size:15px; color:var(--accent); white-space:nowrap}
-.pkg p{margin:9px 0 0; color:var(--ink-2); font-size:14.5px}
-.badge{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
-  color:var(--accent); display:block; margin-bottom:6px}
-
 /* ---------- about / list ---------- */
 ul.plain{margin:0; padding:0; list-style:none}
 ul.plain li{padding:11px 0; border-bottom:1px solid var(--line);
@@ -135,14 +116,13 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
 <div class="wrap">
 
 <header>
-  <span class="avail"><span class="dot"></span>Available — 15 hrs/week</span>
-  <h1>I make slow backends <em>fast</em>.</h1>
-  <p class="lede">Freelance backend engineer. I profile, fix, and rebuild high-throughput Go services — the ones timing out under load, burning AWS budget, or buckling as traffic grows.</p>
+  <h1>Bharath Darshan Balar</h1>
+  <p class="lede">Backend engineer building high-throughput distributed systems in Go — search infrastructure, streaming pipelines, and cloud-native services.</p>
   <p class="stack">Go · PostgreSQL · Redis · OpenSearch / Elasticsearch · Kafka · AWS</p>
   <div class="cta-row">
-    <!-- ✏️ EDIT: replace with your Cal.com / Calendly link -->
-    <a class="btn" href="https://cal.com/darshanbalar/30min">Book a 30-min call</a>
-    <a class="btn btn-ghost" href="mailto:darshanbalar01@gmail.com">Email me</a>
+    <a class="btn" href="mailto:darshanbalar01@gmail.com">Email me</a>
+    <a class="btn btn-ghost" href="https://linkedin.com/in/darshanbalar">LinkedIn</a>
+    <a class="btn btn-ghost" href="https://github.com/darshan-balar">GitHub</a>
   </div>
 
   <div class="stats">
@@ -153,9 +133,9 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
 </header>
 
 <section>
-  <p class="eyebrow">Selected work</p>
-  <h2>What I've shipped</h2>
-  <p class="sub">Production systems, real numbers. Client and employer details anonymised.</p>
+  <p class="eyebrow">Work</p>
+  <h2>What I've built</h2>
+  <p class="sub">Production systems, real numbers. Employer names anonymised.</p>
 
   <article class="case">
     <h3>Real-time call analytics pipeline at 30M events/day</h3>
@@ -200,61 +180,45 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
     </dl>
     <p class="tags">Go · Distributed systems · Network architecture</p>
   </article>
-</section>
 
-<section>
-  <p class="eyebrow">Engagements</p>
-  <h2>How we can work together</h2>
-  <p class="sub">Fixed scope, fixed price. No open-ended hourly billing.</p>
-
-  <div class="pkg featured">
-    <span class="badge">Start here</span>
-    <div class="pkg-top"><h3>Performance Audit</h3><span class="price">$1,200 · 1 week</span></div>
-    <p>I profile your service end to end — hot paths, query plans, index usage, cache strategy, connection pooling — and deliver a written report with prioritised fixes, effort estimates and expected impact. Yours to keep, whether or not I implement it.</p>
-  </div>
-
-  <div class="pkg">
-    <div class="pkg-top"><h3>Fix Sprint</h3><span class="price">$6,000–9,000 · 3–4 weeks</span></div>
-    <p>I implement the fixes from the audit, with before/after benchmarks on every change. If we don't hit the improvement targets we agreed on, the audit fee comes back to you.</p>
-  </div>
-
-  <div class="pkg">
-    <div class="pkg-top"><h3>Backend Retainer</h3><span class="price">$2,000/mo · 15 hrs</span></div>
-    <p>Ongoing capacity for performance work, search and pipeline infrastructure, architecture review, and a second pair of eyes on backend PRs. Monthly, cancel anytime.</p>
-  </div>
+  <article class="case">
+    <h3>Paper trading platform — side project</h3>
+    <span class="metric">Personal project</span>
+    <dl>
+      <dt>What</dt><dd>Full-stack stock paper trading platform with real-time market data via WebSockets — portfolio management, trade execution, watchlists, and performance analytics.</dd>
+      <dt>Notes</dt><dd>Efficient stock search with Redis caching for intraday price data.</dd>
+    </dl>
+    <p class="tags">Go · PostgreSQL · Redis · Docker · WebSockets · REST APIs</p>
+  </article>
 </section>
 
 <section>
   <p class="eyebrow">Background</p>
-  <h2>Who you'd be working with</h2>
-  <p class="sub">4+ years building distributed systems in Go, currently at a cloud telephony platform. I take on one or two freelance projects a quarter alongside that.</p>
+  <h2>Experience</h2>
   <ul class="plain">
-    <li><b>Now</b><span>Member of Technical Staff — Exotel. Real-time analytics pipelines and telephony infrastructure.</span></li>
-    <li><b>Before</b><span>Senior Software Engineer — IndiaMART. High-throughput image infrastructure at marketplace scale.</span></li>
-    <li><b>Speaking</b><span>PGConf India 2024 — “Real-Time Data Processing using Go and PostgreSQL”.</span></li>
+    <li><b>Now</b><span>Member of Technical Staff (2) — Exotel Techcom. Real-time analytics pipelines and telephony infrastructure.</span></li>
+    <li><b>2023–24</b><span>Senior Software Engineer — IndiaMART InterMESH. High-throughput image infrastructure at marketplace scale.</span></li>
+    <li><b>2022–23</b><span>Software Engineer — IndiaMART InterMESH. Built and scaled the image conversion microservice.</span></li>
+    <li><b>Speaking</b><span>PGConf India 2024 — "Real-Time Data Processing using Go and PostgreSQL".</span></li>
     <li><b>Education</b><span>M.Tech, Information Systems Security — NIT Jamshedpur. B.Tech CSE — REVA University.</span></li>
   </ul>
 </section>
 
 <section>
   <p class="eyebrow">Contact</p>
-  <h2>Got a backend that's struggling?</h2>
-  <p class="sub">Tell me what's slow, what it's costing you, and what you've already tried. If I can help, I'll say how. If I can't, I'll tell you that too.</p>
+  <h2>Get in touch</h2>
   <div class="contact-box">
     <div class="cta-row">
-      <!-- ✏️ EDIT: replace with your Cal.com / Calendly link -->
-      <a class="btn" href="https://cal.com/darshanbalar/30min">Book a 30-min call</a>
-      <a class="btn btn-ghost" href="mailto:darshanbalar01@gmail.com">darshanbalar01@gmail.com</a>
+      <a class="btn" href="mailto:darshanbalar01@gmail.com">darshanbalar01@gmail.com</a>
     </div>
     <div class="links">
-      <!-- ✏️ EDIT: confirm these handles -->
       <a href="https://linkedin.com/in/darshanbalar">linkedin.com/in/darshanbalar</a><br>
       <a href="https://github.com/darshan-balar">github.com/darshan-balar</a>
     </div>
   </div>
 </section>
 
-<footer>© 2026 Bharath Darshan Balar · Bengaluru, India · Working with teams worldwide</footer>
+<footer>© 2026 Bharath Darshan Balar · Bengaluru, India</footer>
 
 </div>
 </body>
