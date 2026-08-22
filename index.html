@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darshan Balar — Go Backend Engineer</title>
+<meta name="description" content="Freelance backend engineer. I build and fix high-throughput Go services — performance, search infrastructure, and data pipelines at 25M+ events/day scale.">
+<meta property="og:title" content="Darshan Balar — Go Backend Engineer">
+<meta property="og:description" content="I make slow backends fast. Go, PostgreSQL, Redis, OpenSearch, Kafka, AWS.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfbfa; --surface:#ffffff; --line:#e5e3de;
+  --ink:#16171a; --ink-2:#4a4d55; --ink-3:#83878f;
+  --accent:#0d7a5f; --accent-soft:#e6f4ef;
+  --radius:10px;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d0e11; --surface:#15171b; --line:#26292f;
+    --ink:#f0f1f2; --ink-2:#a8adb6; --ink-3:#6e737c;
+    --accent:#34d3a2; --accent-soft:#12261f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d0e11; --surface:#15171b; --line:#26292f;
+  --ink:#f0f1f2; --ink-2:#a8adb6; --ink-3:#6e737c;
+  --accent:#34d3a2; --accent-soft:#12261f;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16.5px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px; margin:0 auto; padding:0 24px}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.25; letter-spacing:-0.02em; margin:0}
+section{padding:56px 0; border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+
+.eyebrow{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 20px;
+}
+
+/* ---------- hero ---------- */
+header{padding:76px 0 48px}
+.avail{
+  display:inline-flex; align-items:center; gap:8px; font-family:var(--mono);
+  font-size:12px; color:var(--accent); background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);
+  padding:5px 11px; border-radius:99px; margin-bottom:26px;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+h1{font-size:clamp(30px,6vw,42px); font-weight:700; margin-bottom:18px}
+h1 em{font-style:normal; color:var(--accent)}
+.lede{font-size:18px; color:var(--ink-2); max-width:58ch; margin:0 0 12px}
+.stack{font-family:var(--mono); font-size:13px; color:var(--ink-3); margin:18px 0 30px}
+
+.cta-row{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+.btn{
+  display:inline-block; background:var(--ink); color:var(--bg);
+  font-weight:600; font-size:15px; padding:11px 20px;
+  border-radius:var(--radius); border:1px solid var(--ink);
+}
+.btn:hover{opacity:.88; text-decoration:none}
+.btn-ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--ink-3); opacity:1}
+
+/* ---------- numbers ---------- */
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);
+  border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-top:40px}
+.stat{background:var(--surface); padding:18px 16px}
+.stat b{display:block; font-family:var(--mono); font-size:19px; font-weight:500; color:var(--ink)}
+.stat span{font-size:12.5px; color:var(--ink-3); line-height:1.4; display:block; margin-top:3px}
+
+/* ---------- case studies ---------- */
+h2{font-size:24px; font-weight:650; margin-bottom:8px}
+.sub{color:var(--ink-2); margin:0 0 30px}
+.case{border:1px solid var(--line); background:var(--surface);
+  border-radius:var(--radius); padding:24px; margin-bottom:16px}
+.case h3{font-size:17.5px; font-weight:650; margin-bottom:14px}
+.metric{
+  font-family:var(--mono); font-size:13px; color:var(--accent);
+  background:var(--accent-soft); display:inline-block;
+  padding:4px 10px; border-radius:6px; margin-bottom:14px;
+}
+.case dl{margin:0; display:grid; grid-template-columns:88px 1fr; gap:7px 16px; font-size:14.5px}
+.case dt{font-family:var(--mono); font-size:11px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-3); padding-top:4px}
+.case dd{margin:0; color:var(--ink-2)}
+.tags{margin-top:16px; padding-top:14px; border-top:1px solid var(--line);
+  font-family:var(--mono); font-size:12px; color:var(--ink-3)}
+
+/* ---------- packages ---------- */
+.pkg{border:1px solid var(--line); background:var(--surface);
+  border-radius:var(--radius); padding:22px 24px; margin-bottom:14px}
+.pkg.featured{border-color:var(--accent)}
+.pkg-top{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap}
+.pkg h3{font-size:17px; font-weight:650}
+.price{font-family:var(--mono); font-size:15px; color:var(--accent); white-space:nowrap}
+.pkg p{margin:9px 0 0; color:var(--ink-2); font-size:14.5px}
+.badge{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:6px}
+
+/* ---------- about / list ---------- */
+ul.plain{margin:0; padding:0; list-style:none}
+ul.plain li{padding:11px 0; border-bottom:1px solid var(--line);
+  display:flex; gap:14px; font-size:15px; color:var(--ink-2)}
+ul.plain li:last-child{border-bottom:none}
+ul.plain b{color:var(--ink); font-weight:600; flex:none; font-family:var(--mono); font-size:13px; padding-top:2px; width:74px}
+
+/* ---------- contact ---------- */
+.contact-box{background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius); padding:28px}
+.links{font-family:var(--mono); font-size:14px; margin-top:18px; line-height:2}
+footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(--mono)}
+
+@media(max-width:560px){
+  .stats{grid-template-columns:1fr}
+  .case dl{grid-template-columns:1fr; gap:2px 0}
+  .case dt{padding-top:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="avail"><span class="dot"></span>Available — 15 hrs/week</span>
+  <h1>I make slow backends <em>fast</em>.</h1>
+  <p class="lede">Freelance backend engineer. I profile, fix, and rebuild high-throughput Go services — the ones timing out under load, burning AWS budget, or buckling as traffic grows.</p>
+  <p class="stack">Go · PostgreSQL · Redis · OpenSearch / Elasticsearch · Kafka · AWS</p>
+  <div class="cta-row">
+    <!-- ✏️ EDIT: replace with your Cal.com / Calendly link -->
+    <a class="btn" href="https://cal.com/darshanbalar/30min">Book a 30-min call</a>
+    <a class="btn btn-ghost" href="mailto:darshanbalar01@gmail.com">Email me</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>30M/day</b><span>Events through pipelines I've built</span></div>
+    <div class="stat"><b>20M+/day</b><span>Requests served by my services</span></div>
+    <div class="stat"><b>4+ yrs</b><span>Production Go at scale</span></div>
+  </div>
+</header>
+
+<section>
+  <p class="eyebrow">Selected work</p>
+  <h2>What I've shipped</h2>
+  <p class="sub">Production systems, real numbers. Client and employer details anonymised.</p>
+
+  <article class="case">
+    <h3>Real-time call analytics pipeline at 30M events/day</h3>
+    <span class="metric">25–30M events/day ingested · MTTR cut significantly</span>
+    <dl>
+      <dt>Context</dt><dd>A cloud telephony platform had no way to trace a call's journey across services. Debugging a single customer complaint took hours of manual log correlation.</dd>
+      <dt>Approach</dt><dd>Architected an event-driven pipeline on Kafka feeding OpenSearch, ingesting 25–30M call events daily with a schema designed for fast journey reconstruction.</dd>
+      <dt>Result</dt><dd>Full call-journey tracing for support and engineering, and a sharp drop in mean time to resolution on production incidents.</dd>
+    </dl>
+    <p class="tags">Go · Kafka · OpenSearch · Event-driven architecture</p>
+  </article>
+
+  <article class="case">
+    <h3>Image conversion service handling 20M+ requests/day</h3>
+    <span class="metric">20M+ req/day · low-latency at peak</span>
+    <dl>
+      <dt>Context</dt><dd>India's largest B2B marketplace needed on-the-fly image format conversion at marketplace scale, without adding latency to page loads.</dd>
+      <dt>Approach</dt><dd>Built a high-throughput conversion microservice in Go on libvips (bimg), supporting JPEG, PNG, WebP and AVIF, tuned for concurrency and memory under sustained load.</dd>
+      <dt>Result</dt><dd>Serving 20M+ requests/day with low-latency responses, and a batch pipeline that migrated 300M legacy images to WebP — cutting storage footprint and improving page load times platform-wide.</dd>
+    </dl>
+    <p class="tags">Go · libvips · AWS S3 · Batch processing at 300M scale</p>
+  </article>
+
+  <article class="case">
+    <h3>Perceptual-hash deduplication: 30% off storage costs</h3>
+    <span class="metric">−30% storage cost · +20% upload speed</span>
+    <dl>
+      <dt>Context</dt><dd>Duplicate image uploads across millions of sellers were inflating S3 spend and slowing the upload path.</dd>
+      <dt>Approach</dt><dd>Designed a deduplication service using perceptual hashing that detects near-identical uploads and returns the existing asset URL instead of storing a new copy.</dd>
+      <dt>Result</dt><dd>30% reduction in storage costs and 20% faster upload responses across the platform.</dd>
+    </dl>
+    <p class="tags">Go · Perceptual hashing · PostgreSQL · AWS S3</p>
+  </article>
+
+  <article class="case">
+    <h3>30% lower call setup latency via architecture redesign</h3>
+    <span class="metric">−30% end-to-end latency</span>
+    <dl>
+      <dt>Context</dt><dd>Call setup latency was hurting user experience on a high-volume telephony platform, with traffic bridging through unnecessary hops.</dd>
+      <dt>Approach</dt><dd>Redesigned the bridging architecture across telephony servers and migrated to direct IP calling integration with the legs platform.</dd>
+      <dt>Result</dt><dd>30% reduction in end-to-end call setup latency in production.</dd>
+    </dl>
+    <p class="tags">Go · Distributed systems · Network architecture</p>
+  </article>
+</section>
+
+<section>
+  <p class="eyebrow">Engagements</p>
+  <h2>How we can work together</h2>
+  <p class="sub">Fixed scope, fixed price. No open-ended hourly billing.</p>
+
+  <div class="pkg featured">
+    <span class="badge">Start here</span>
+    <div class="pkg-top"><h3>Performance Audit</h3><span class="price">$1,200 · 1 week</span></div>
+    <p>I profile your service end to end — hot paths, query plans, index usage, cache strategy, connection pooling — and deliver a written report with prioritised fixes, effort estimates and expected impact. Yours to keep, whether or not I implement it.</p>
+  </div>
+
+  <div class="pkg">
+    <div class="pkg-top"><h3>Fix Sprint</h3><span class="price">$6,000–9,000 · 3–4 weeks</span></div>
+    <p>I implement the fixes from the audit, with before/after benchmarks on every change. If we don't hit the improvement targets we agreed on, the audit fee comes back to you.</p>
+  </div>
+
+  <div class="pkg">
+    <div class="pkg-top"><h3>Backend Retainer</h3><span class="price">$2,000/mo · 15 hrs</span></div>
+    <p>Ongoing capacity for performance work, search and pipeline infrastructure, architecture review, and a second pair of eyes on backend PRs. Monthly, cancel anytime.</p>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Background</p>
+  <h2>Who you'd be working with</h2>
+  <p class="sub">4+ years building distributed systems in Go, currently at a cloud telephony platform. I take on one or two freelance projects a quarter alongside that.</p>
+  <ul class="plain">
+    <li><b>Now</b><span>Member of Technical Staff — Exotel. Real-time analytics pipelines and telephony infrastructure.</span></li>
+    <li><b>Before</b><span>Senior Software Engineer — IndiaMART. High-throughput image infrastructure at marketplace scale.</span></li>
+    <li><b>Speaking</b><span>PGConf India 2024 — “Real-Time Data Processing using Go and PostgreSQL”.</span></li>
+    <li><b>Education</b><span>M.Tech, Information Systems Security — NIT Jamshedpur. B.Tech CSE — REVA University.</span></li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">Contact</p>
+  <h2>Got a backend that's struggling?</h2>
+  <p class="sub">Tell me what's slow, what it's costing you, and what you've already tried. If I can help, I'll say how. If I can't, I'll tell you that too.</p>
+  <div class="contact-box">
+    <div class="cta-row">
+      <!-- ✏️ EDIT: replace with your Cal.com / Calendly link -->
+      <a class="btn" href="https://cal.com/darshanbalar/30min">Book a 30-min call</a>
+      <a class="btn btn-ghost" href="mailto:darshanbalar01@gmail.com">darshanbalar01@gmail.com</a>
+    </div>
+    <div class="links">
+      <!-- ✏️ EDIT: confirm these handles -->
+      <a href="https://linkedin.com/in/darshanbalar">linkedin.com/in/darshanbalar</a><br>
+      <a href="https://github.com/darshan-balar">github.com/darshan-balar</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Bharath Darshan Balar · Bengaluru, India · Working with teams worldwide</footer>
+
+</div>
+</body>
+</html>
