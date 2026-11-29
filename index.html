@@ -117,7 +117,7 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
 
 <header>
   <h1>Bharath Darshan Balar</h1>
-  <p class="lede">Senior backend engineer building high-throughput, event-driven systems in Go — real-time data pipelines, search infrastructure, and Kubernetes on AWS.</p>
+  <p class="lede">Senior backend engineer building high-throughput, event-driven systems in Go — real-time data pipelines, search infrastructure, and Kubernetes on AWS. Currently MTS-3 at Exotel.</p>
   <p class="stack">Go · Kafka · OpenSearch · PostgreSQL · Redis · Kubernetes (EKS) · AWS</p>
   <div class="cta-row">
     <a class="btn" href="mailto:darshanbalar01@gmail.com">Email me</a>
@@ -127,9 +127,9 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
   </div>
 
   <div class="stats">
-    <div class="stat"><b>25–30M/day</b><span>Call events through the pipeline I architected</span></div>
+    <div class="stat"><b>80M/day</b><span>Call events ingested by the search infrastructure I built and scaled</span></div>
     <div class="stat"><b>20M+/day</b><span>Requests served by my image service</span></div>
-    <div class="stat"><b>24 nodes</b><span>Self-managed OpenSearch on EKS</span></div>
+    <div class="stat"><b>30 nodes</b><span>OpenSearch on EKS, scaled up from 12</span></div>
   </div>
 </header>
 
@@ -139,11 +139,42 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
   <p class="sub">Production systems, real numbers.</p>
 
   <article class="case">
+    <h3>Scaling OpenSearch on Kubernetes from 12 to 30 nodes</h3>
+    <span class="metric">80M events/day · 5K events/sec peak · p99 ~100ms writes</span>
+    <dl>
+      <dt>Context</dt><dd>The search cluster behind call events had to grow from 25–30M to 80M events/day.</dd>
+      <dt>Approach</dt><dd>Led scaling of the OpenSearch cluster on EKS from 12 to 30 nodes: 24 data nodes on local NVMe, plus dedicated master and coordinating nodes. 60 Go consumer workers batch the bulk writes.</dd>
+      <dt>Result</dt><dd>80M call events/day, peaking at 5K events/sec, with p99 write latency of ~100ms under peak load.</dd>
+    </dl>
+    <p class="tags">Kubernetes · EKS · Helm · OpenSearch · Go</p>
+  </article>
+
+  <article class="case">
+    <h3>One-command local platform</h3>
+    <span class="metric">11 services · one command · 30% faster shipping</span>
+    <dl>
+      <dt>Approach</dt><dd>Single-handedly containerised the calling platform (11 services, PostgreSQL and OpenSearch) with Docker. One command brings up the wired stack.</dd>
+      <dt>Result</dt><dd>Local end-to-end testing helped the team ship 30% faster.</dd>
+    </dl>
+    <p class="tags">Docker · Docker Compose · PostgreSQL · OpenSearch</p>
+  </article>
+
+  <article class="case">
+    <h3>On-call alert reduction</h3>
+    <span class="metric">−70% alert volume</span>
+    <dl>
+      <dt>Approach</dt><dd>Removed noisy alerts and tuned thresholds to real user impact.</dd>
+      <dt>Result</dt><dd>70% lower alert volume.</dd>
+    </dl>
+    <p class="tags">Alerting · On-call · Operability</p>
+  </article>
+
+  <article class="case">
     <h3>Real-time call analytics pipeline at 25–30M events/day</h3>
-    <span class="metric">25–30M events/day · ~2K events/sec peak</span>
+    <span class="metric">25–30M events/day · 12-node cluster</span>
     <dl>
       <dt>Context</dt><dd>Exotel, a cloud telephony platform, needed a way to trace a call's journey across its legs for internal debugging.</dd>
-      <dt>Approach</dt><dd>Architected an event-driven pipeline on Kafka feeding OpenSearch. Events are keyed by leg SID to preserve per-leg ordering, and every event carries the call SID so a full journey is a single query.</dd>
+      <dt>Approach</dt><dd>Designed and built, end to end, the Kafka → OpenSearch pipeline and a 12-node OpenSearch cluster on EKS. Events are keyed by leg SID to preserve per-leg ordering, and every event carries the call SID so a full journey is a single query.</dd>
       <dt>Result</dt><dd>End-to-end call journey tracing for engineering and support, reducing debugging time to resolution.</dd>
     </dl>
     <p class="tags">Go · Kafka · OpenSearch · Event-driven architecture</p>
@@ -151,24 +182,24 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
 
   <article class="case">
     <h3>At-least-once delivery for the ingestion consumers</h3>
-    <span class="metric">500 partitions · 30→200 autoscaling consumers</span>
+    <span class="metric">500 SID-keyed partitions · duplicate-free</span>
     <dl>
       <dt>Context</dt><dd>The pipeline had to survive OpenSearch write failures, consumer crashes and redeploys without losing or duplicating call events.</dd>
       <dt>Approach</dt><dd>Offsets are committed only after each batch fully resolves. Transient write failures are retried; events that exhaust retries go to a fallback topic that is consumed and resynced. OpenSearch document IDs are producer-assigned event IDs, so replays overwrite instead of duplicating.</dd>
-      <dt>Result</dt><dd>Duplicate-free replays after crashes, with the topic sized at 500 SID-keyed partitions to support consumer autoscaling from 30 to 200 instances.</dd>
+      <dt>Result</dt><dd>Duplicate-free replays after crashes, with 500 SID-keyed partitions preserving event order.</dd>
     </dl>
     <p class="tags">Go · Kafka · Idempotency · Retries &amp; fallback topics</p>
   </article>
 
   <article class="case">
-    <h3>Self-managed 24-node OpenSearch cluster on Kubernetes</h3>
-    <span class="metric">18 data · 3 master · 3 coordinating nodes</span>
+    <h3>Zero-downtime Redis migration from EC2 to Kubernetes</h3>
+    <span class="metric">10 nodes · 60–70K ops/sec · zero downtime</span>
     <dl>
-      <dt>Context</dt><dd>The analytics pipeline needed a search cluster under the team's own control.</dd>
-      <dt>Approach</dt><dd>Deployed OpenSearch on EKS via Helm: data nodes on i3 instances using local NVMe as persistent volumes, master state on EBS so a rescheduled master rejoins with its metadata, and a headless service for cluster discovery.</dd>
-      <dt>Result</dt><dd>2 replicas per index; when a data node was lost, a replacement i3 node was added and shards recovered from replicas.</dd>
+      <dt>Context</dt><dd>A 10-node Redis Cluster on EC2 held live call state at 60–70K ops/sec.</dd>
+      <dt>Approach</dt><dd>Owned the move end to end: pods joined the cluster as replicas and were promoted shard by shard, services were repointed, then EC2 was retired.</dd>
+      <dt>Result</dt><dd>Redis Cluster running on Kubernetes, moved with zero downtime.</dd>
     </dl>
-    <p class="tags">Kubernetes · EKS · Helm · OpenSearch · AWS</p>
+    <p class="tags">Redis Cluster · Kubernetes · EC2</p>
   </article>
 
   <article class="case">
@@ -216,10 +247,12 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
   <p class="eyebrow">Background</p>
   <h2>Experience</h2>
   <ul class="plain">
-    <li><b>2024–now</b><span>Member of Technical Staff 2 — Exotel Techcom (Sep 2024 – present). Real-time analytics pipeline, OpenSearch on Kubernetes, telephony latency.</span></li>
+    <li><b>2026–now</b><span>Member of Technical Staff 3 — Exotel Techcom (Oct 2026 – present). Search infrastructure at scale, local platform, on-call alert reduction.</span></li>
+    <li><b>2024–26</b><span>Member of Technical Staff 2 — Exotel Techcom (Sep 2024 – Sep 2026). Search infrastructure, Redis migration to Kubernetes, call latency.</span></li>
     <li><b>2023–24</b><span>Senior Software Engineer — IndiaMART InterMESH (Dec 2023 – Sep 2024). Image deduplication.</span></li>
     <li><b>2022–23</b><span>Software Engineer — IndiaMART InterMESH (May 2022 – Nov 2023). Image conversion service and 300M-image WebP migration.</span></li>
     <li><b>Speaking</b><span>PGConf India 2024 — "Real-Time Data Processing using Go and PostgreSQL".</span></li>
+    <li><b>Award</b><span>Exotel On-Call Recognition — awarded as one of Exotel's top on-call engineers.</span></li>
     <li><b>Education</b><span>M.Tech, Information Systems Security Engineering — NIT Jamshedpur. B.Tech CSE — REVA University.</span></li>
   </ul>
 </section>
