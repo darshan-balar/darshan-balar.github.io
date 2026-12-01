@@ -150,23 +150,14 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
   </article>
 
   <article class="case">
-    <h3>One-command local platform</h3>
-    <span class="metric">11 services · one command · 30% faster shipping</span>
+    <h3>Fault-contained event delivery</h3>
+    <span class="metric">+30% delivery throughput · ~1000 partitions/topic replaced</span>
     <dl>
-      <dt>Approach</dt><dd>Single-handedly containerised the calling platform (11 services, PostgreSQL and OpenSearch) with Docker. One command brings up the wired stack.</dd>
-      <dt>Result</dt><dd>Local end-to-end testing helped the team ship 30% faster.</dd>
+      <dt>Context</dt><dd>Customer webhook delivery ran through a central Kafka cluster with ~1000 partitions per topic, so a slow customer endpoint could cause lag in the shared pipeline.</dd>
+      <dt>Approach</dt><dd>Re-architected delivery onto independent per-node Kafka, preserving per-call ordering.</dd>
+      <dt>Result</dt><dd>Slow-endpoint lag is contained to a small subset of partitions with no noticeable shared customer impact, delivery throughput is up 30%, and capacity scales with the fleet.</dd>
     </dl>
-    <p class="tags">Docker · Docker Compose · PostgreSQL · OpenSearch</p>
-  </article>
-
-  <article class="case">
-    <h3>On-call alert reduction</h3>
-    <span class="metric">−70% alert volume</span>
-    <dl>
-      <dt>Approach</dt><dd>Removed noisy alerts and tuned thresholds to real user impact.</dd>
-      <dt>Result</dt><dd>70% lower alert volume.</dd>
-    </dl>
-    <p class="tags">Alerting · On-call · Operability</p>
+    <p class="tags">Kafka · Event-driven architecture · Fault containment</p>
   </article>
 
   <article class="case">
@@ -213,6 +204,16 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
   </article>
 
   <article class="case">
+    <h3>Local dev platform</h3>
+    <span class="metric">11 services · one command · 30% faster shipping</span>
+    <dl>
+      <dt>Approach</dt><dd>Containerised the calling platform (11 services, PostgreSQL and OpenSearch) into a one-command Docker setup.</dd>
+      <dt>Result</dt><dd>Helped the team ship 30% faster.</dd>
+    </dl>
+    <p class="tags">Docker · Docker Compose · PostgreSQL · OpenSearch</p>
+  </article>
+
+  <article class="case">
     <h3>Perceptual-hash deduplication: 30% off storage costs</h3>
     <span class="metric">−30% storage cost · −20% upload response time</span>
     <dl>
@@ -247,8 +248,8 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
   <p class="eyebrow">Background</p>
   <h2>Experience</h2>
   <ul class="plain">
-    <li><b>2026–now</b><span>Member of Technical Staff 3 — Exotel Techcom (Oct 2026 – present). Search infrastructure at scale, local platform, on-call alert reduction.</span></li>
-    <li><b>2024–26</b><span>Member of Technical Staff 2 — Exotel Techcom (Sep 2024 – Sep 2026). Search infrastructure, Redis migration to Kubernetes, call latency.</span></li>
+    <li><b>2026–now</b><span>Member of Technical Staff 3 — Exotel Techcom (Oct 2026 – present). Search infrastructure at scale, fault-contained event delivery.</span></li>
+    <li><b>2024–26</b><span>Member of Technical Staff 2 — Exotel Techcom (Sep 2024 – Sep 2026). Search infrastructure, Redis migration to Kubernetes, call latency, local dev platform.</span></li>
     <li><b>2023–24</b><span>Senior Software Engineer — IndiaMART InterMESH (Dec 2023 – Sep 2024). Image deduplication.</span></li>
     <li><b>2022–23</b><span>Software Engineer — IndiaMART InterMESH (May 2022 – Nov 2023). Image conversion service and 300M-image WebP migration.</span></li>
     <li><b>Speaking</b><span>PGConf India 2024 — "Real-Time Data Processing using Go and PostgreSQL".</span></li>
