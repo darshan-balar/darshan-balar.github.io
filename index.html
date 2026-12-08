@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Darshan Balar — Senior Backend Engineer</title>
-<meta name="description" content="Bharath Darshan Balar — senior backend engineer building high-throughput, event-driven systems in Go. Kafka pipelines, OpenSearch, and Kubernetes on AWS.">
-<meta property="og:title" content="Darshan Balar — Senior Backend Engineer">
+<title>Darshan Balar | Senior Backend Engineer</title>
+<meta name="description" content="Bharath Darshan Balar, backend engineer building high-throughput distributed, event-driven systems in Go. Kafka pipelines, OpenSearch, and Kubernetes on AWS.">
+<meta property="og:title" content="Darshan Balar | Senior Backend Engineer">
 <meta property="og:description" content="Senior backend engineer. Go, Kafka, OpenSearch, PostgreSQL, Kubernetes, AWS.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,7 +117,7 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
 
 <header>
   <h1>Bharath Darshan Balar</h1>
-  <p class="lede">Senior backend engineer building high-throughput, event-driven systems in Go — real-time data pipelines, search infrastructure, and Kubernetes on AWS. Currently MTS-3 at Exotel.</p>
+  <p class="lede">Backend engineer at Exotel (MTS-3). I build high-throughput distributed, event-driven systems in Go: real-time data pipelines, search infrastructure, and Kubernetes on AWS.</p>
   <p class="stack">Go · Kafka · OpenSearch · PostgreSQL · Redis · Kubernetes (EKS) · AWS</p>
   <div class="cta-row">
     <a class="btn" href="mailto:darshanbalar01@gmail.com">Email me</a>
@@ -136,26 +136,26 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
 <section>
   <p class="eyebrow">Work</p>
   <h2>What I've built</h2>
-  <p class="sub">Production systems, real numbers.</p>
+  <p class="sub">Systems I built and run in production.</p>
 
   <article class="case">
     <h3>Scaling OpenSearch on Kubernetes from 12 to 30 nodes</h3>
     <span class="metric">80M events/day · 5K events/sec peak · p99 ~100ms writes</span>
     <dl>
       <dt>Context</dt><dd>The search cluster behind call events had to grow from 25–30M to 80M events/day.</dd>
-      <dt>Approach</dt><dd>Led scaling of the OpenSearch cluster on EKS from 12 to 30 nodes: 24 data nodes on local NVMe, plus dedicated master and coordinating nodes. 60 Go consumer workers batch the bulk writes.</dd>
-      <dt>Result</dt><dd>80M call events/day, peaking at 5K events/sec, with p99 write latency of ~100ms under peak load.</dd>
+      <dt>Approach</dt><dd>Scaled the OpenSearch cluster on EKS from 12 to 30 nodes: 24 data nodes on local NVMe, plus dedicated master and coordinating nodes. 60 Go consumer workers write in bulk batches.</dd>
+      <dt>Result</dt><dd>80M call events/day with peaks of 5K events/sec, and p99 write latency around 100ms at peak.</dd>
     </dl>
     <p class="tags">Kubernetes · EKS · Helm · OpenSearch · Go</p>
   </article>
 
   <article class="case">
-    <h3>Fault-contained event delivery</h3>
-    <span class="metric">+30% delivery throughput · ~1000 partitions/topic replaced</span>
+    <h3>Per-node Kafka for customer webhooks</h3>
+    <span class="metric">+25% delivery throughput · one shared cluster split per node</span>
     <dl>
-      <dt>Context</dt><dd>Customer webhook delivery ran through a central Kafka cluster with ~1000 partitions per topic, so a slow customer endpoint could cause lag in the shared pipeline.</dd>
-      <dt>Approach</dt><dd>Re-architected delivery onto independent per-node Kafka, preserving per-call ordering.</dd>
-      <dt>Result</dt><dd>Slow-endpoint lag is contained to a small subset of partitions with no noticeable shared customer impact, delivery throughput is up 30%, and capacity scales with the fleet.</dd>
+      <dt>Context</dt><dd>Customer webhook delivery ran through a central Kafka cluster with ~1000 partitions per topic, so one slow customer endpoint could back up delivery for everyone.</dd>
+      <dt>Approach</dt><dd>Moved delivery to a separate Kafka on each telephony node, keeping per-call ordering.</dd>
+      <dt>Result</dt><dd>A slow endpoint now backs up only its own partitions, delivery throughput went up 25%, and capacity grows as we add nodes.</dd>
     </dl>
     <p class="tags">Kafka · Event-driven architecture · Fault containment</p>
   </article>
@@ -165,8 +165,8 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
     <span class="metric">25–30M events/day · 12-node cluster</span>
     <dl>
       <dt>Context</dt><dd>Exotel, a cloud telephony platform, needed a way to trace a call's journey across its legs for internal debugging.</dd>
-      <dt>Approach</dt><dd>Designed and built, end to end, the Kafka → OpenSearch pipeline and a 12-node OpenSearch cluster on EKS. Events are keyed by leg SID to preserve per-leg ordering, and every event carries the call SID so a full journey is a single query.</dd>
-      <dt>Result</dt><dd>End-to-end call journey tracing for engineering and support, reducing debugging time to resolution.</dd>
+      <dt>Approach</dt><dd>Designed and built the Kafka-to-OpenSearch pipeline and a 12-node OpenSearch cluster on EKS. Events are keyed by leg SID to preserve per-leg ordering, and every event carries the call SID so a full journey is a single query.</dd>
+      <dt>Result</dt><dd>Engineering and support can pull up a call's full journey with one query.</dd>
     </dl>
     <p class="tags">Go · Kafka · OpenSearch · Event-driven architecture</p>
   </article>
@@ -177,7 +177,7 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
     <dl>
       <dt>Context</dt><dd>The pipeline had to survive OpenSearch write failures, consumer crashes and redeploys without losing or duplicating call events.</dd>
       <dt>Approach</dt><dd>Offsets are committed only after each batch fully resolves. Transient write failures are retried; events that exhaust retries go to a fallback topic that is consumed and resynced. OpenSearch document IDs are producer-assigned event IDs, so replays overwrite instead of duplicating.</dd>
-      <dt>Result</dt><dd>Duplicate-free replays after crashes, with 500 SID-keyed partitions preserving event order.</dd>
+      <dt>Result</dt><dd>Crashes and redeploys replay events without duplicates, and 500 SID-keyed partitions keep event order.</dd>
     </dl>
     <p class="tags">Go · Kafka · Idempotency · Retries &amp; fallback topics</p>
   </article>
@@ -187,55 +187,55 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
     <span class="metric">10 nodes · 60–70K ops/sec · zero downtime</span>
     <dl>
       <dt>Context</dt><dd>A 10-node Redis Cluster on EC2 held live call state at 60–70K ops/sec.</dd>
-      <dt>Approach</dt><dd>Owned the move end to end: pods joined the cluster as replicas and were promoted shard by shard, services were repointed, then EC2 was retired.</dd>
-      <dt>Result</dt><dd>Redis Cluster running on Kubernetes, moved with zero downtime.</dd>
+      <dt>Approach</dt><dd>I ran the migration: new pods joined the cluster as replicas and were promoted one shard at a time, services were repointed, then the EC2 nodes were shut down.</dd>
+      <dt>Result</dt><dd>Moved to Kubernetes with zero downtime.</dd>
     </dl>
     <p class="tags">Redis Cluster · Kubernetes · EC2</p>
   </article>
 
   <article class="case">
-    <h3>30% lower call setup latency via architecture redesign</h3>
-    <span class="metric">−30% end-to-end call setup latency</span>
+    <h3>Direct IP calling between telephony servers</h3>
+    <span class="metric">−20% call setup time</span>
     <dl>
-      <dt>Approach</dt><dd>Redesigned cross-server call bridging, moving to direct IP calling integration between telephony servers.</dd>
-      <dt>Result</dt><dd>30% reduction in end-to-end call setup latency.</dd>
+      <dt>Approach</dt><dd>Replaced cross-server call bridging with direct IP calls between telephony servers.</dd>
+      <dt>Result</dt><dd>Call setup time went down 20%.</dd>
     </dl>
     <p class="tags">Telephony · Distributed systems · Network architecture</p>
   </article>
 
   <article class="case">
     <h3>Local dev platform</h3>
-    <span class="metric">11 services · one command · 30% faster shipping</span>
+    <span class="metric">11 services · one command · roughly 10–15% faster shipping</span>
     <dl>
-      <dt>Approach</dt><dd>Containerised the calling platform (11 services, PostgreSQL and OpenSearch) into a one-command Docker setup.</dd>
-      <dt>Result</dt><dd>Helped the team ship 30% faster.</dd>
+      <dt>Approach</dt><dd>Packaged the calling platform (11 services, PostgreSQL and OpenSearch) into a one-command Docker Compose setup, so engineers run the full stack locally.</dd>
+      <dt>Result</dt><dd>The team ships roughly 10–15% faster.</dd>
     </dl>
     <p class="tags">Docker · Docker Compose · PostgreSQL · OpenSearch</p>
   </article>
 
   <article class="case">
-    <h3>Perceptual-hash deduplication: 30% off storage costs</h3>
+    <h3>Duplicate image detection with perceptual hashing</h3>
     <span class="metric">−30% storage cost · −20% upload response time</span>
     <dl>
       <dt>Context</dt><dd>Duplicate image uploads at IndiaMART were inflating storage and slowing the upload path.</dd>
-      <dt>Approach</dt><dd>Designed a deduplication service using perceptual hashing that returns the existing image URL instead of storing a duplicate.</dd>
-      <dt>Result</dt><dd>30% reduction in storage costs and 20% faster upload responses across the platform.</dd>
+      <dt>Approach</dt><dd>Built a service that perceptually hashes each upload and, when the image already exists, returns its URL instead of storing another copy.</dd>
+      <dt>Result</dt><dd>Storage cost fell 30%, and uploads responded 20% faster.</dd>
     </dl>
     <p class="tags">Go · Perceptual hashing</p>
   </article>
 
   <article class="case">
     <h3>Image platform: 20M+ requests/day and a 300M-image WebP migration</h3>
-    <span class="metric">20M+ req/day · −30% page rendering time · −40% storage</span>
+    <span class="metric">20M+ req/day · −20% page render time · −40% storage</span>
     <dl>
-      <dt>Approach</dt><dd>Built a Go image-conversion service on libvips (bimg) supporting JPEG, PNG, WebP and AVIF, and led migration of 300M legacy images to WebP through a batch pipeline.</dd>
-      <dt>Result</dt><dd>Serving 20M+ requests/day; the migration cut page rendering time by 30% and image storage by 40%.</dd>
+      <dt>Approach</dt><dd>Built a Go image-conversion service on libvips (bimg) supporting JPEG, PNG, WebP and AVIF, and led the migration of 300M legacy images to WebP with a batch pipeline.</dd>
+      <dt>Result</dt><dd>Handles 20M+ requests/day. The migration cut image storage by 40% and made pages render 20% faster.</dd>
     </dl>
     <p class="tags">Go · libvips · Batch processing at 300M scale</p>
   </article>
 
   <article class="case">
-    <h3>Paper trading platform — side project</h3>
+    <h3>Paper trading platform (side project)</h3>
     <span class="metric">Personal project</span>
     <dl>
       <dt>What</dt><dd>Real-time stock paper-trading platform: live market data over WebSockets, portfolio management, trade execution, and Redis-cached intraday price search.</dd>
@@ -248,13 +248,13 @@ footer{padding:34px 0 60px; color:var(--ink-3); font-size:13px; font-family:var(
   <p class="eyebrow">Background</p>
   <h2>Experience</h2>
   <ul class="plain">
-    <li><b>2026–now</b><span>Member of Technical Staff 3 — Exotel Techcom (Oct 2026 – present). Search infrastructure at scale, fault-contained event delivery.</span></li>
-    <li><b>2024–26</b><span>Member of Technical Staff 2 — Exotel Techcom (Sep 2024 – Sep 2026). Search infrastructure, Redis migration to Kubernetes, call latency, local dev platform.</span></li>
-    <li><b>2023–24</b><span>Senior Software Engineer — IndiaMART InterMESH (Dec 2023 – Sep 2024). Image deduplication.</span></li>
-    <li><b>2022–23</b><span>Software Engineer — IndiaMART InterMESH (May 2022 – Nov 2023). Image conversion service and 300M-image WebP migration.</span></li>
-    <li><b>Speaking</b><span>PGConf India 2024 — "Real-Time Data Processing using Go and PostgreSQL".</span></li>
-    <li><b>Award</b><span>Exotel On-Call Recognition — awarded as one of Exotel's top on-call engineers.</span></li>
-    <li><b>Education</b><span>M.Tech, Information Systems Security Engineering — NIT Jamshedpur. B.Tech CSE — REVA University.</span></li>
+    <li><b>2026–now</b><span>Member of Technical Staff 3, Exotel Techcom (Oct 2026 – present). Scaling search infrastructure, per-node Kafka for webhooks.</span></li>
+    <li><b>2024–26</b><span>Member of Technical Staff 2, Exotel Techcom (Sep 2024 – Sep 2026). Search infrastructure, Redis migration to Kubernetes, call latency, local dev platform.</span></li>
+    <li><b>2023–24</b><span>Senior Software Engineer, IndiaMART InterMESH (Dec 2023 – Sep 2024). Image deduplication.</span></li>
+    <li><b>2022–23</b><span>Software Engineer, IndiaMART InterMESH (May 2022 – Nov 2023). Image conversion service and 300M-image WebP migration.</span></li>
+    <li><b>Speaking</b><span>PGConf India 2024: "Real-Time Data Processing using Go and PostgreSQL".</span></li>
+    <li><b>Award</b><span>Named one of Exotel's top on-call engineers.</span></li>
+    <li><b>Education</b><span>M.Tech, Information Systems Security Engineering, NIT Jamshedpur. B.Tech CSE, REVA University.</span></li>
   </ul>
 </section>
 
